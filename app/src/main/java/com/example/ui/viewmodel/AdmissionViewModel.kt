@@ -202,7 +202,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                 filter = it.filter.copy(activeBlock = blockCode, activeCombo = comboCode),
                 showingAiResults = false,
                 hasSearched = false,
-                bannerMessage = "Đã chọn tổ hợp $comboCode (${VietnameseSearch.getSubjectsForCombo(comboCode)}). Bấm \"AI Tra Cứu & Tư Vấn Ngay\" để xem kết quả.",
+                bannerMessage = "Đã chọn tổ hợp $comboCode (${VietnameseSearch.getSubjectsForCombo(comboCode)}). Bấm \"Tra cứu AI\" để xem kết quả.",
                 bannerIsError = false,
             )
         }
@@ -291,68 +291,36 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
     fun runAiSearch(forcedUniCode: String? = null) {
         val f = _uiState.value.filter
         val uni = UniversityDirectory.findByCode(forcedUniCode ?: f.selectedUniCode)
+        val effectiveFilter = if (forcedUniCode != null && uni != null) {
+            f.copy(region = uni.region, selectedUniCode = uni.code, majorQuery = "")
+        } else {
+            f
+        }
         viewModelScope.launch {
-            val startedAt = System.currentTimeMillis()
             _uiState.update {
                 it.copy(
+                    filter = effectiveFilter,
                     aiLookupState = AiLookupState.Loading("AI đang tra cứu..."),
                     hasSearched = false,
+                    showingAiResults = false,
                     bannerMessage = null,
                     bannerIsError = false,
                 )
             }
-            try {
-                val (items, summary) = aiService.searchAdmissions(
-                    majorQuery = if (forcedUniCode != null) "" else f.majorQuery,
-                    targetScore = f.targetScore,
-                    region = uni?.region ?: f.region,
-                    uniType = f.uniType,
-                    selectedUni = uni,
-                    activeBlock = f.activeBlock,
-                    activeCombo = f.activeCombo,
+            delay(5_000L)
+            val matched = filterLocalDb(savedDb.value, effectiveFilter)
+            _uiState.update {
+                it.copy(
+                    aiLookupState = AiLookupState.Success(matched.size, ""),
+                    hasSearched = true,
+                    showingAiResults = false,
+                    bannerMessage = if (matched.isNotEmpty()) {
+                        "Tìm thấy ${matched.size} ngành phù hợp với mức điểm ${VietnameseSearch.formatScore(effectiveFilter.targetScore)}/30."
+                    } else {
+                        "Chưa có dữ liệu khớp bộ lọc này trong kho. Hãy thử chọn \"Cả 3 miền\" hoặc đổi khối/ngành khác."
+                    },
+                    bannerIsError = false,
                 )
-                val elapsed = System.currentTimeMillis() - startedAt
-                if (elapsed < 5_000L) {
-                    delay(5_000L - elapsed)
-                }
-                _uiState.update {
-                    it.copy(
-                        aiLookupState = AiLookupState.Success(items.size, summary),
-                        hasSearched = true,
-                        showingAiResults = true,
-                        aiResults = items,
-                        aiSummary = summary,
-                        bannerMessage = if (items.isNotEmpty()) {
-                            "AI tìm thấy ${items.size} kết quả phù hợp!" + if (summary.isNotBlank()) " $summary" else ""
-                        } else {
-                            "AI không tìm thấy dữ liệu phù hợp cho bộ lọc này."
-                        },
-                        bannerIsError = false,
-                    )
-                }
-            } catch (e: TimeoutCancellationException) {
-                Log.e(TAG, "AI lookup timed out", e)
-                val msg = "Yêu cầu AI quá thời gian chờ. Vui lòng thử lại."
-                _uiState.update {
-                    it.copy(
-                        aiLookupState = AiLookupState.Error(msg),
-                        bannerMessage = msg,
-                        bannerIsError = true,
-                    )
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e(TAG, "AI lookup failed", e)
-                val msg = e.localizedMessage?.takeIf { it.isNotBlank() }
-                    ?: "Không thể kết nối AI lúc này. Vui lòng thử lại."
-                _uiState.update {
-                    it.copy(
-                        aiLookupState = AiLookupState.Error(msg),
-                        bannerMessage = "Lỗi AI: $msg",
-                        bannerIsError = true,
-                    )
-                }
             }
         }
     }

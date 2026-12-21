@@ -23,6 +23,8 @@ data class SemanticColors(
     val reachBg: Color,
     val aiFg: Color,
     val aiBg: Color,
+    val ctaStart: Color,
+    val ctaEnd: Color,
 )
 
 private val LightSemanticColors = SemanticColors(
@@ -34,6 +36,8 @@ private val LightSemanticColors = SemanticColors(
     reachBg = ReachRedBg,
     aiFg = AiViolet,
     aiBg = AiVioletContainer,
+    ctaStart = SapphireBright,
+    ctaEnd = AiViolet,
 )
 
 private val DarkSemanticColors = SemanticColors(
@@ -45,6 +49,8 @@ private val DarkSemanticColors = SemanticColors(
     reachBg = DarkReachRedBg,
     aiFg = DarkTertiary,
     aiBg = DarkTertiaryContainer,
+    ctaStart = SapphireBright,
+    ctaEnd = AiViolet,
 )
 
 val LocalSemanticColors = staticCompositionLocalOf { LightSemanticColors }

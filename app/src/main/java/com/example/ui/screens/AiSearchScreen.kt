@@ -1,8 +1,5 @@
 package com.example.ui.screens
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,9 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
@@ -66,7 +60,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,7 +90,6 @@ fun AiSearchScreen(
     displayedRecords: List<AdmissionRecord>,
     viewModel: AdmissionViewModel,
 ) {
-    val context = LocalContext.current
     val sem = LocalSemanticColors.current
     val filter = uiState.filter
     val unisForRegion = remember(filter.region) { UniversityDirectory.filterByRegion(filter.region) }
@@ -364,7 +356,7 @@ fun AiSearchScreen(
                             )
                         }
 
-                        // Action buttons
+                        // Primary action button
                         val isAiLoading = uiState.aiLookupState is AiLookupState.Loading
                         Box(
                             modifier = Modifier
@@ -372,10 +364,7 @@ fun AiSearchScreen(
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(
                                     Brush.horizontalGradient(
-                                        listOf(
-                                            MaterialTheme.colorScheme.primary,
-                                            MaterialTheme.colorScheme.tertiary,
-                                        )
+                                        listOf(sem.ctaStart, sem.ctaEnd)
                                     )
                                 )
                         ) {
@@ -386,7 +375,7 @@ fun AiSearchScreen(
                                     containerColor = Color.Transparent,
                                     disabledContainerColor = Color.Transparent,
                                     contentColor = Color.White,
-                                    disabledContentColor = Color.White.copy(alpha = 0.85f),
+                                    disabledContentColor = Color.White.copy(alpha = 0.9f),
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -399,54 +388,12 @@ fun AiSearchScreen(
                                         color = Color.White,
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("AI đang tra cứu...")
+                                    Text("AI đang tra cứu...", fontWeight = FontWeight.Bold)
                                 } else {
                                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("AI Tra Cứu & Tư Vấn Ngay", fontWeight = FontWeight.Bold)
+                                    Text("Tra cứu AI", fontWeight = FontWeight.Bold)
                                 }
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            OutlinedButton(
-                                onClick = viewModel::showLocalFilterResults,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("local_filter_button"),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                            ) {
-                                Icon(Icons.Rounded.FilterList, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Lọc kho", maxLines = 1)
-                            }
-                            OutlinedButton(
-                                onClick = {
-                                    copyToClipboard(context, "Câu lệnh AI", viewModel.buildCurrentPrompt())
-                                    viewModel.showBanner("Đã copy câu lệnh AI! Bạn có thể dán vào Gemini hoặc AI khác.")
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("copy_prompt_button"),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                            ) {
-                                Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Copy lệnh", maxLines = 1)
-                            }
-                            OutlinedButton(
-                                onClick = { viewModel.setPasteSheetVisible(true) },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("paste_json_button"),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                            ) {
-                                Icon(Icons.Rounded.ContentPaste, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Dán JSON", maxLines = 1)
                             }
                         }
                     }
@@ -504,8 +451,8 @@ fun AiSearchScreen(
                 item(key = "awaiting_search") {
                     EmptyStatePanel(
                         title = "Sẵn sàng tra cứu",
-                        subtitle = "Hãy chọn điểm dự kiến, khối / tổ hợp ở phía trên rồi nhấn \"AI Tra Cứu & Tư Vấn Ngay\" (hoặc \"Lọc kho\") để hiển thị danh sách trường phù hợp.",
-                        actionLabel = "AI Tra Cứu & Tư Vấn Ngay",
+                        subtitle = "Hãy chọn điểm dự kiến, khối / tổ hợp ở phía trên rồi nhấn \"Tra cứu AI\" để hiển thị danh sách trường phù hợp.",
+                        actionLabel = "Tra cứu AI",
                         onAction = { viewModel.runAiSearch() },
                     )
                 }
@@ -522,7 +469,7 @@ fun AiSearchScreen(
                             modifier = Modifier.weight(1f),
                         ) {
                             Text(
-                                text = if (uiState.showingAiResults) "Kết quả AI tra cứu" else "Kho dữ liệu máy",
+                                text = "Kết quả tra cứu",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -547,8 +494,8 @@ fun AiSearchScreen(
                     item(key = "empty") {
                         EmptyStatePanel(
                             title = "Chưa có kết quả khớp bộ lọc",
-                            subtitle = "Nhấn \"AI Tra Cứu & Tư Vấn Ngay\" để AI tìm điểm chuẩn 2024–2026 cho ngành hoặc trường này.",
-                            actionLabel = "AI Tra Cứu Ngay",
+                            subtitle = "Hãy thử chọn \"Cả 3 miền\", mở rộng khối/tổ hợp hoặc đổi ngành khác rồi bấm \"Tra cứu AI\".",
+                            actionLabel = "Tra cứu AI",
                             onAction = { viewModel.runAiSearch() },
                         )
                     }
@@ -675,9 +622,4 @@ private fun CompactDropdown(
             }
         }
     }
-}
-
-private fun copyToClipboard(context: Context, label: String, text: String) {
-    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    cm.setPrimaryClip(ClipData.newPlainText(label, text))
 }

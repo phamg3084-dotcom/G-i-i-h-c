@@ -177,13 +177,6 @@ private fun TraCuuDaiHocApp(
             onDismiss = viewModel::dismissComboTooltip,
         )
     }
-
-    if (uiState.showPasteSheet) {
-        PasteJsonDialog(
-            onParse = viewModel::parseAndShowPastedJson,
-            onDismiss = { viewModel.setPasteSheetVisible(false) },
-        )
-    }
 }
 
 private fun shortTabLabel(tab: AppTab): String = when (tab) {
