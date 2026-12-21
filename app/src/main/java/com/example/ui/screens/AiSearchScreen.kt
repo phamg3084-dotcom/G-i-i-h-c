@@ -399,7 +399,7 @@ fun AiSearchScreen(
                                         color = Color.White,
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("AI đang tra cứu điểm chuẩn...")
+                                    Text("AI đang tra cứu...")
                                 } else {
                                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(8.dp))
@@ -463,61 +463,109 @@ fun AiSearchScreen(
                 }
             }
 
-            item(key = "results_header") {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.weight(1f),
+            if (uiState.aiLookupState is AiLookupState.Loading) {
+                item(key = "ai_loading") {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("ai_loading_card"),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                     ) {
-                        Text(
-                            text = if (uiState.showingAiResults) "Kết quả AI tra cứu" else "Kho dữ liệu máy",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        CompactBadge(
-                            text = "${displayedRecords.size}",
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.primary,
-                            mono = true,
-                        )
-                    }
-                    if (uiState.showingAiResults && displayedRecords.isNotEmpty()) {
-                        OutlinedButton(onClick = viewModel::saveAllAiResults) {
-                            Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Lưu tất cả")
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 24.dp, vertical = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(44.dp),
+                                strokeWidth = 4.dp,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = "AI đang tra cứu...",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = "Đang đối chiếu điểm chuẩn 2024–2026 và tổ hợp phù hợp với mức điểm ${VietnameseSearch.formatScore(filter.targetScore)}/30.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
-            }
-
-            if (displayedRecords.isEmpty()) {
-                item(key = "empty") {
+            } else if (!uiState.hasSearched) {
+                item(key = "awaiting_search") {
                     EmptyStatePanel(
-                        title = "Chưa có kết quả khớp bộ lọc",
-                        subtitle = "Nhấn \"AI Tra Cứu & Tư Vấn Ngay\" để AI tìm điểm chuẩn 2024–2026 cho ngành hoặc trường này.",
-                        actionLabel = "AI Tra Cứu Ngay",
+                        title = "Sẵn sàng tra cứu",
+                        subtitle = "Hãy chọn điểm dự kiến, khối / tổ hợp ở phía trên rồi nhấn \"AI Tra Cứu & Tư Vấn Ngay\" (hoặc \"Lọc kho\") để hiển thị danh sách trường phù hợp.",
+                        actionLabel = "AI Tra Cứu & Tư Vấn Ngay",
                         onAction = { viewModel.runAiSearch() },
                     )
                 }
             } else {
-                items(
-                    items = displayedRecords,
-                    key = { "${it.origin}_${it.id}_${it.uniCode}_${it.major}" },
-                ) { record ->
-                    AdmissionCard(
-                        record = record,
-                        userScore = filter.targetScore,
-                        isSaved = viewModel.isAlreadySaved(record),
-                        onDetailClick = { viewModel.openDetail(record) },
-                        onComboClick = viewModel::showComboTooltip,
-                        onSaveClick = { viewModel.saveRecord(record) },
-                    )
+                item(key = "results_header") {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = if (uiState.showingAiResults) "Kết quả AI tra cứu" else "Kho dữ liệu máy",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            CompactBadge(
+                                text = "${displayedRecords.size}",
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.primary,
+                                mono = true,
+                            )
+                        }
+                        if (uiState.showingAiResults && displayedRecords.isNotEmpty()) {
+                            OutlinedButton(onClick = viewModel::saveAllAiResults) {
+                                Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Lưu tất cả")
+                            }
+                        }
+                    }
+                }
+
+                if (displayedRecords.isEmpty()) {
+                    item(key = "empty") {
+                        EmptyStatePanel(
+                            title = "Chưa có kết quả khớp bộ lọc",
+                            subtitle = "Nhấn \"AI Tra Cứu & Tư Vấn Ngay\" để AI tìm điểm chuẩn 2024–2026 cho ngành hoặc trường này.",
+                            actionLabel = "AI Tra Cứu Ngay",
+                            onAction = { viewModel.runAiSearch() },
+                        )
+                    }
+                } else {
+                    items(
+                        items = displayedRecords,
+                        key = { "${it.origin}_${it.id}_${it.uniCode}_${it.major}" },
+                    ) { record ->
+                        AdmissionCard(
+                            record = record,
+                            userScore = filter.targetScore,
+                            isSaved = viewModel.isAlreadySaved(record),
+                            onDetailClick = { viewModel.openDetail(record) },
+                            onComboClick = viewModel::showComboTooltip,
+                            onSaveClick = { viewModel.saveRecord(record) },
+                        )
+                    }
                 }
             }
 

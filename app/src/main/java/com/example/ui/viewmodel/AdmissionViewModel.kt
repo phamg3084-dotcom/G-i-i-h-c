@@ -14,6 +14,7 @@ import com.example.data.repository.AdmissionRepository
 import com.example.util.VietnameseSearch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -48,6 +49,7 @@ data class MainUiState(
     val majorCatalogQuery: String = "",
     val savedSearchQuery: String = "",
     val aiLookupState: AiLookupState = AiLookupState.Idle,
+    val hasSearched: Boolean = false,
     val showingAiResults: Boolean = false,
     val aiResults: List<AdmissionRecord> = emptyList(),
     val aiSummary: String = "",
@@ -122,6 +124,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 filter = it.filter.copy(majorQuery = query),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -129,7 +132,12 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
     fun updateTargetScore(score: Double) {
         val clamped = score.coerceIn(0.0, 30.0)
         val rounded = kotlin.math.round(clamped * 20.0) / 20.0
-        _uiState.update { it.copy(filter = it.filter.copy(targetScore = rounded)) }
+        _uiState.update {
+            it.copy(
+                filter = it.filter.copy(targetScore = rounded),
+                hasSearched = false,
+            )
+        }
     }
 
     fun updateRegion(region: String) {
@@ -142,6 +150,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                     selectedUniCode = if (keepUni) state.filter.selectedUniCode else "",
                 ),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -151,6 +160,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 filter = it.filter.copy(uniType = type),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -160,6 +170,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 filter = it.filter.copy(selectedUniCode = code),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -169,6 +180,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 filter = it.filter.copy(activeBlock = blockCode, activeCombo = ""),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -178,6 +190,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 filter = it.filter.copy(activeCombo = comboCode),
                 showingAiResults = false,
+                hasSearched = false,
             )
         }
     }
@@ -188,7 +201,8 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                 currentTab = AppTab.AI_SEARCH,
                 filter = it.filter.copy(activeBlock = blockCode, activeCombo = comboCode),
                 showingAiResults = false,
-                bannerMessage = "Đã chọn tổ hợp $comboCode (${VietnameseSearch.getSubjectsForCombo(comboCode)}).",
+                hasSearched = false,
+                bannerMessage = "Đã chọn tổ hợp $comboCode (${VietnameseSearch.getSubjectsForCombo(comboCode)}). Bấm \"AI Tra Cứu & Tư Vấn Ngay\" để xem kết quả.",
                 bannerIsError = false,
             )
         }
@@ -202,6 +216,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                 currentTab = AppTab.AI_SEARCH,
                 filter = nextFilter,
                 showingAiResults = false,
+                hasSearched = true,
                 bannerMessage = if (matches > 0) {
                     "Tìm thấy $matches kết quả cho ngành \"$major\" trong kho dữ liệu."
                 } else {
@@ -225,6 +240,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                     activeCombo = "",
                 ),
                 showingAiResults = false,
+                hasSearched = true,
                 bannerMessage = if (uni != null) "Đang xem dữ liệu đã lưu của ${uni.name} (${uni.code})." else null,
                 bannerIsError = false,
             )
@@ -250,6 +266,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update {
             it.copy(
                 showingAiResults = false,
+                hasSearched = true,
                 aiLookupState = AiLookupState.Idle,
                 bannerMessage = "Đang lọc trong kho dữ liệu đã lưu trên máy.",
                 bannerIsError = false,
@@ -275,9 +292,11 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
         val f = _uiState.value.filter
         val uni = UniversityDirectory.findByCode(forcedUniCode ?: f.selectedUniCode)
         viewModelScope.launch {
+            val startedAt = System.currentTimeMillis()
             _uiState.update {
                 it.copy(
-                    aiLookupState = AiLookupState.Loading("AI đang tổng hợp điểm chuẩn 2024–2026 (thang 30)..."),
+                    aiLookupState = AiLookupState.Loading("AI đang tra cứu..."),
+                    hasSearched = false,
                     bannerMessage = null,
                     bannerIsError = false,
                 )
@@ -292,9 +311,14 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
                     activeBlock = f.activeBlock,
                     activeCombo = f.activeCombo,
                 )
+                val elapsed = System.currentTimeMillis() - startedAt
+                if (elapsed < 5_000L) {
+                    delay(5_000L - elapsed)
+                }
                 _uiState.update {
                     it.copy(
                         aiLookupState = AiLookupState.Success(items.size, summary),
+                        hasSearched = true,
                         showingAiResults = true,
                         aiResults = items,
                         aiSummary = summary,
@@ -344,6 +368,7 @@ class AdmissionViewModel(application: Application) : AndroidViewModel(applicatio
             }
             _uiState.update {
                 it.copy(
+                    hasSearched = true,
                     showingAiResults = true,
                     aiResults = items,
                     aiSummary = "Dữ liệu vừa dán từ AI ngoài.",
