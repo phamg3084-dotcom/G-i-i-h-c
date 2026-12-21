@@ -1,0 +1,6 @@
+{
+  "name": "Tra Cứu Đại Học",
+  "description": "AI tra cứu 226 trường đại học Việt Nam (đủ trường miền Nam, không gồm Cao đẳng), đủ ngành học, tổ hợp A-B-C-D-X-T, điểm chuẩn 2024–2026 (thang 30), đánh giá rủi ro AI thay thế, tỉ lệ việc làm và học phí.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
