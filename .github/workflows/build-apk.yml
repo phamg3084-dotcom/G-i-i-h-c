@@ -3,6 +3,8 @@ name: Build & Publish APK
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - "public/assets/**"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Set up Android SDK & accept licenses
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools build-tools;37.0.0 platforms;android-37.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -47,9 +54,9 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK
+      - name: Prepare APK file
         run: cp app/build/outputs/apk/debug/app-debug.apk TraCuuDaiHoc.apk
 
       - name: Upload APK artifact
@@ -65,5 +72,6 @@ jobs:
           name: "Tra Cứu Đại Học (APK mới nhất)"
           body: "Tải file `TraCuuDaiHoc.apk` bên dưới về điện thoại Android và cài đặt."
           files: TraCuuDaiHoc.apk
+          make_latest: "true"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
