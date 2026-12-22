@@ -91,6 +91,12 @@ interface AdmissionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<AdmissionEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMissing(items: List<AdmissionEntity>)
+
+    @Query("SELECT * FROM admissions WHERE origin = 'verified'")
+    suspend fun getAllVerified(): List<AdmissionEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(item: AdmissionEntity): Long
 

@@ -83,7 +83,7 @@ val universitiesSouth: List<University> = listOf(
     // Đồng bằng Sông Cửu Long (Long An -> Cà Mau)
     University("TTU", "Trường ĐH Tân Tạo", "Nam", "Long An", "Tư thục"),
     University("DLA", "Trường ĐH Kinh tế – Công nghiệp Long An", "Nam", "Long An", "Tư thục"),
-    University("TCT", "Đại học Cần Thơ", "Nam", "Cần Thơ", "Công lập"),
+    University("TCT", "Đại học Cần Thơ (CTU)", "Nam", "Cần Thơ", "Công lập"),
     University("YCT", "Trường ĐH Y Dược Cần Thơ", "Nam", "Cần Thơ", "Công lập"),
     University("KCC", "Trường ĐH Kỹ thuật – Công nghệ Cần Thơ", "Nam", "Cần Thơ", "Công lập"),
     University("DNC", "Trường ĐH Nam Cần Thơ", "Nam", "Cần Thơ", "Tư thục"),

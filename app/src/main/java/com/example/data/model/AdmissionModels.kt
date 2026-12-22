@@ -3,7 +3,7 @@ package com.example.data.model
 enum class AppTab(val label: String) {
     AI_SEARCH("AI Tra cứu"),
     MAJORS("Ngành"),
-    UNIVERSITIES("226 Trường"),
+    UNIVERSITIES("228 Trường"),
     SAVED("Kho lưu"),
     BLOCKS("Tổ hợp"),
 }

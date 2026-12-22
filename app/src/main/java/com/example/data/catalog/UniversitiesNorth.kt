@@ -2,7 +2,7 @@ package com.example.data.catalog
 
 import com.example.data.model.University
 
-// 84 trường Đại học & Học viện Miền Bắc (KHÔNG gồm Cao đẳng)
+// 86 trường Đại học & Học viện Miền Bắc (KHÔNG gồm Cao đẳng)
 val universitiesNorth: List<University> = listOf(
     // Hà Nội — ĐHQG Hà Nội & Trọng điểm
     University("BKA", "Đại học Bách khoa Hà Nội", "Bắc", "Hà Nội", "Công lập"),
@@ -16,6 +16,8 @@ val universitiesNorth: List<University> = listOf(
     University("QHY", "Trường ĐH Y Dược – ĐHQG Hà Nội", "Bắc", "Hà Nội", "Công lập"),
     University("QHJ", "Trường ĐH Việt Nhật – ĐHQG Hà Nội", "Bắc", "Hà Nội", "Công lập"),
     University("QHQ", "Trường Quốc tế – ĐHQG Hà Nội", "Bắc", "Hà Nội", "Công lập"),
+    University("QHD", "Trường Quản trị và Kinh doanh (HSB) – ĐHQG Hà Nội", "Bắc", "Hà Nội", "Công lập"),
+    University("QHK", "Trường Khoa học liên ngành và Nghệ thuật (VNU-SIS) – ĐHQG Hà Nội", "Bắc", "Hà Nội", "Công lập"),
     University("KHA", "Đại học Kinh tế Quốc dân (NEU)", "Bắc", "Hà Nội", "Công lập"),
     University("NTH", "Trường ĐH Ngoại thương (Hà Nội)", "Bắc", "Hà Nội", "Công lập"),
     University("YHB", "Trường ĐH Y Hà Nội", "Bắc", "Hà Nội", "Công lập"),

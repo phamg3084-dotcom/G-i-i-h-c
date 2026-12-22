@@ -18,6 +18,36 @@ class AdmissionRepository(private val dao: AdmissionDao) {
     suspend fun ensureSeeded() = withContext(Dispatchers.IO) {
         if (dao.count() == 0) {
             seedDefaults()
+        } else {
+            val defaults = DefaultAdmissionsDb.verifiedRecords.map {
+                AdmissionEntity.fromDomain(it.copy(id = 0))
+            }
+            val existingByKey = dao.getAllVerified().associateBy { "${it.uniCode}||${it.major}" }
+            val toInsert = mutableListOf<AdmissionEntity>()
+            val toUpdate = mutableListOf<AdmissionEntity>()
+            for (def in defaults) {
+                val existing = existingByKey["${def.uniCode}||${def.major}"]
+                if (existing == null) {
+                    toInsert += def
+                } else {
+                    val existingCombos = existing.combosCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                    val defaultCombos = def.combosCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                    val mergedCombos = (existingCombos + defaultCombos).distinct().joinToString(",")
+                    val patched = existing.copy(
+                        uniName = def.uniName,
+                        combosCsv = mergedCombos,
+                        score2024 = existing.score2024 ?: def.score2024,
+                        score2025 = existing.score2025 ?: def.score2025,
+                        score2026 = existing.score2026 ?: def.score2026,
+                        note = existing.note.ifBlank { def.note },
+                    )
+                    if (patched != existing) {
+                        toUpdate += patched
+                    }
+                }
+            }
+            if (toInsert.isNotEmpty()) dao.insertMissing(toInsert)
+            if (toUpdate.isNotEmpty()) dao.insertAll(toUpdate)
         }
     }
 

@@ -39,11 +39,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.data.catalog.UniversityDirectory
 import com.example.data.model.AppTab
 import com.example.firebase.configureAppCheck
 import com.example.ui.components.AdmissionDetailSheet
 import com.example.ui.components.ComboTooltipDialog
-import com.example.ui.components.PasteJsonDialog
 import com.example.ui.screens.AiSearchScreen
 import com.example.ui.screens.BlocksScreen
 import com.example.ui.screens.MajorsScreen
@@ -182,7 +182,7 @@ private fun TraCuuDaiHocApp(
 private fun shortTabLabel(tab: AppTab): String = when (tab) {
     AppTab.AI_SEARCH -> "AI"
     AppTab.MAJORS -> "Ngành"
-    AppTab.UNIVERSITIES -> "226 ĐH"
+    AppTab.UNIVERSITIES -> "${UniversityDirectory.totalCount} ĐH"
     AppTab.SAVED -> "Đã lưu"
     AppTab.BLOCKS -> "Tổ hợp"
 }

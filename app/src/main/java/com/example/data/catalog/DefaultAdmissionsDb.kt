@@ -2,7 +2,7 @@ package com.example.data.catalog
 
 import com.example.data.model.AdmissionRecord
 
-private fun rec(
+internal fun rec(
     uniCode: String,
     major: String,
     combos: List<String>,
@@ -78,28 +78,6 @@ object DefaultAdmissionsDb {
         rec("SPD", "Kế toán", emptyList(), null, 17.00, null, "Cao", null, null, "2025: 17.00."),
         rec("SPD", "Luật", emptyList(), null, 18.00, null, "Trung bình", null, null, "2025: 18.00."),
         rec("SPD", "Quản trị kinh doanh", emptyList(), null, 17.00, null, "Trung bình", null, null, "2025: 17.00."),
-
-        // ĐH CẦN THƠ (TCT)
-        rec("TCT", "Sư phạm Vật lý", listOf("A00", "A01", "A02", "X06"), 26.22, 27.19, 27.62, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "Đầy đủ 3 năm."),
-        rec("TCT", "Sư phạm Toán học", listOf("A00", "A01", "B08", "D07"), 26.79, 27.67, 28.12, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "Cao nhất 2026."),
-        rec("TCT", "Sư phạm Tin học", listOf("A00", "A01", "D01", "X26"), 24.56, 24.50, 26.16, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Hóa học", listOf("A00", "B00", "D07", "X10"), 26.60, 27.23, 27.93, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Sinh học", listOf("A02", "B00", "B03"), 25.38, 25.52, 26.60, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Ngữ văn", listOf("C00", "D14", "D15"), 27.83, 28.23, null, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Lịch sử", listOf("C00", "D14"), 28.43, 28.61, null, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Địa lý", listOf("C00", "C04", "D15"), 27.90, 28.32, null, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Tiếng Anh", listOf("D01", "D14", "D15"), 26.93, 26.78, null, "Trung bình", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Sư phạm Khoa học tự nhiên", listOf("A00", "A01", "A02", "B00"), 25.81, 25.99, null, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Giáo dục Tiểu học", listOf("A00", "C01", "C04", "D01"), 25.65, 26.09, 26.85, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Giáo dục Công dân", listOf("C00", "C19", "D14", "D15", "X70"), 27.31, 27.71, 26.68, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Giáo dục Thể chất", listOf("T00", "T01", "T06"), 25.60, 23.23, 25.36, "Thấp", null, "Hỗ trợ học phí (NĐ 116)"),
-        rec("TCT", "Ngôn ngữ Anh", listOf("D01", "D14", "D15"), 25.20, 24.48, null, "Cao"),
-        rec("TCT", "Kinh tế", listOf("A00", "A01", "C02", "D01"), 24.10, null, null, "Trung bình"),
-        rec("TCT", "Quản trị kinh doanh", listOf("A00", "A01", "C02", "D01"), 24.05, null, null, "Trung bình"),
-        rec("TCT", "Marketing", listOf("A00", "A01", "C02", "D01"), 24.60, null, null, "Trung bình"),
-        rec("TCT", "Kinh doanh quốc tế", listOf("A00", "A01", "C02", "D01"), 24.80, null, null, "Trung bình"),
-        rec("TCT", "Báo chí", listOf("C00", "D01", "D14", "D15"), 26.87, null, null, "Trung bình"),
-        rec("TCT", "Truyền thông đa phương tiện", listOf("A00", "A01", "D01"), 24.94, null, null, "Trung bình"),
 
         // ĐH TRÀ VINH (DVT)
         rec("DVT", "Y khoa", listOf("B00", "B08"), 25.00, 21.25, 23.00, "Thấp", null, "27–63,8 triệu/năm (khối SK 2025)", "Đầy đủ 3 năm, cao nhất TVU 2026.", "Khám chữa bệnh lâm sàng đòi hỏi bác sĩ trực tiếp."),
@@ -295,5 +273,5 @@ object DefaultAdmissionsDb {
         rec("QSC", "Trí tuệ nhân tạo", emptyList(), null, null, 30.00, "Thấp", null, "20,9–42,5 triệu/năm", "100/100 quy đổi 30."),
         rec("QSC", "Khoa học máy tính", emptyList(), null, null, 26.55, "Trung bình", null, "20,9–42,5 triệu/năm", "88,5/100 quy đổi 30."),
         rec("BKA", "Khoa học dữ liệu và Trí tuệ nhân tạo", listOf("A00"), null, null, 29.54, "Thấp", null, null, "IT-E10, cao nhất BKA 2026."),
-    )
+    ) + CtuAdmissionsDb.records + VnuAdmissionsDb.records
 }
