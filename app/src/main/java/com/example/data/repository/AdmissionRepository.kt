@@ -33,12 +33,14 @@ class AdmissionRepository(private val dao: AdmissionDao) {
                     val existingCombos = existing.combosCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
                     val defaultCombos = def.combosCsv.split(",").map { it.trim() }.filter { it.isNotEmpty() }
                     val mergedCombos = (existingCombos + defaultCombos).distinct().joinToString(",")
+                    val mergedTuition = if (existing.tuition.isBlank() || existing.tuition == "Chưa công bố") def.tuition else existing.tuition
                     val patched = existing.copy(
                         uniName = def.uniName,
                         combosCsv = mergedCombos,
                         score2024 = existing.score2024 ?: def.score2024,
                         score2025 = existing.score2025 ?: def.score2025,
                         score2026 = existing.score2026 ?: def.score2026,
+                        tuition = mergedTuition,
                         note = existing.note.ifBlank { def.note },
                     )
                     if (patched != existing) {

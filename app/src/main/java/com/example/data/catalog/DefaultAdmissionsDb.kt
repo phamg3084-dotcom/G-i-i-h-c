@@ -97,22 +97,22 @@ object DefaultAdmissionsDb {
         rec("DBL", "Tài chính - Ngân hàng", listOf("A00", "A01", "B03", "C01", "C02", "C03", "C04", "D01", "X01"), null, null, 15.00, "Trung bình"),
         rec("DBL", "Tiếng Việt và Văn hóa Việt Nam", listOf("B03", "C00", "C01", "C02", "C03", "C04", "D01"), null, null, 15.00, "Trung bình"),
 
-        // ĐH AN GIANG (QSA – quy đổi 100→30)
-        rec("QSA", "Sư phạm Vật lý", listOf("A00", "A01", "A03", "A04", "C01"), null, null, 25.86, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "86,21/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Toán học", listOf("A00", "A01", "C01", "D01", "D07"), null, null, 26.39, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "87,98/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Hóa học", listOf("A00", "A06", "B00", "C02", "D07", "X10"), null, null, 25.98, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "86,60/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Sinh học", listOf("A02", "B00", "B02", "B03", "B08", "X14"), null, null, 24.72, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "82,39/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Ngữ văn", listOf("C00", "C03", "D14", "D15", "X70", "X74"), null, null, 25.44, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "84,80/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Lịch sử", listOf("A07", "C00", "C03", "D14", "X70"), null, null, 25.95, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "86,49/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Địa lý", listOf("A07", "C00", "C04", "D10", "D15", "X74"), null, null, 25.29, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "84,29/100 quy đổi 30."),
-        rec("QSA", "Sư phạm Tiếng Anh", listOf("A01", "D01", "D09", "D10", "D14", "X26", "X27", "X28"), null, null, 25.31, "Trung bình", null, "Hỗ trợ học phí (NĐ 116)", "84,37/100 quy đổi 30."),
-        rec("QSA", "Giáo dục Tiểu học", listOf("B03", "C01", "C02", "C03", "C04", "D01"), null, null, 24.84, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "82,79/100 quy đổi 30."),
-        rec("QSA", "Công nghệ thông tin", emptyList(), null, null, 15.00, "Trung bình", null, "28,9–30,9 triệu/năm", "50/100 quy đổi 30."),
-        rec("QSA", "Luật", emptyList(), null, null, 20.00, "Trung bình", null, "24,78 triệu/năm", "66,67/100 quy đổi 30."),
-        rec("QSA", "Ngôn ngữ Anh", listOf("A01", "D01", "D09", "D10", "D14", "X26", "X27", "X28"), null, null, 20.28, "Cao", null, "26,4–28,5 triệu/năm", "67,60/100 quy đổi 30."),
-        rec("QSA", "Kế toán", emptyList(), null, null, 17.10, "Cao", null, "24,78 triệu/năm", "57/100 quy đổi 30."),
-        rec("QSA", "Marketing", emptyList(), null, null, 16.65, "Trung bình", null, "24,78 triệu/năm", "55,50/100 quy đổi 30."),
-        rec("QSA", "Thú y", emptyList(), null, null, 18.96, "Thấp", null, "28,9–30,9 triệu/năm", "63,20/100 quy đổi 30."),
+        // ĐH AN GIANG (QSA – quy đổi 100→30 · học phí QĐ 2100/QĐ-ĐHAG ngày 20/08/2026)
+        rec("QSA", "Sư phạm Vật lý", listOf("A00", "A01", "A03", "A04", "C01"), null, null, 25.86, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "86,21/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Toán học", listOf("A00", "A01", "C01", "D01", "D07"), null, null, 26.39, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "87,98/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Hóa học", listOf("A00", "A06", "B00", "C02", "D07", "X10"), null, null, 25.98, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "86,60/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Sinh học", listOf("A02", "B00", "B02", "B03", "B08", "X14"), null, null, 24.72, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "82,39/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Ngữ văn", listOf("C00", "C03", "D14", "D15", "X70", "X74"), null, null, 25.44, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "84,80/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Lịch sử", listOf("A07", "C00", "C03", "D14", "X70"), null, null, 25.95, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "86,49/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Địa lý", listOf("A07", "C00", "C04", "D10", "D15", "X74"), null, null, 25.29, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "84,29/100 quy đổi 30."),
+        rec("QSA", "Sư phạm Tiếng Anh", listOf("A01", "D01", "D09", "D10", "D14", "X26", "X27", "X28"), null, null, 25.31, "Trung bình", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "84,37/100 quy đổi 30."),
+        rec("QSA", "Giáo dục Tiểu học", listOf("B03", "C01", "C02", "C03", "C04", "D01"), null, null, 24.84, "Thấp", null, "Hỗ trợ học phí (NĐ 116 · 24,78 triệu/năm)", "82,79/100 quy đổi 30."),
+        rec("QSA", "Công nghệ thông tin", emptyList(), null, null, 15.00, "Trung bình", null, "28,94 triệu/năm (Khối V · QĐ 2100)", "50/100 quy đổi 30."),
+        rec("QSA", "Luật", emptyList(), null, null, 20.00, "Trung bình", null, "24,78 triệu/năm (Khối III · QĐ 2100)", "66,67/100 quy đổi 30."),
+        rec("QSA", "Ngôn ngữ Anh", listOf("A01", "D01", "D09", "D10", "D14", "X26", "X27", "X28"), null, null, 20.28, "Cao", null, "26,44 triệu/năm (Khối VII · QĐ 2100)", "67,60/100 quy đổi 30."),
+        rec("QSA", "Kế toán", emptyList(), null, null, 17.10, "Cao", null, "24,78 triệu/năm (Khối III · QĐ 2100)", "57/100 quy đổi 30."),
+        rec("QSA", "Marketing", emptyList(), null, null, 16.65, "Trung bình", null, "24,78 triệu/năm (Khối III · QĐ 2100)", "55,50/100 quy đổi 30."),
+        rec("QSA", "Thú y", emptyList(), null, null, 18.96, "Thấp", null, "28,94 triệu/năm (Khối V · QĐ 2100)", "63,20/100 quy đổi 30."),
 
         // ĐH SƯ PHẠM TP.HCM (SPS)
         rec("SPS", "Sư phạm Vật lý", listOf("A00", "A01"), null, 28.42, 29.78, "Thấp", null, "Hỗ trợ học phí (NĐ 116)", "2026 A00 = 29.78."),
@@ -190,5 +190,5 @@ object DefaultAdmissionsDb {
         rec("QSC", "Trí tuệ nhân tạo", emptyList(), null, null, 30.00, "Thấp", null, "20,9–42,5 triệu/năm", "100/100 quy đổi 30."),
         rec("QSC", "Khoa học máy tính", emptyList(), null, null, 26.55, "Trung bình", null, "20,9–42,5 triệu/năm", "88,5/100 quy đổi 30."),
         rec("BKA", "Khoa học dữ liệu và Trí tuệ nhân tạo", listOf("A00"), null, null, 29.54, "Thấp", null, null, "IT-E10, cao nhất BKA 2026."),
-    ) + QsbAdmissionsDb.records + DncAdmissionsDb.records + DvtAdmissionsDb.records + SpdAdmissionsDb.records + CtuAdmissionsDb.records + VnuAdmissionsDb.records
+    ) + KccAdmissionsDb.records + DkcAdmissionsDb.records + DvlAdmissionsDb.records + QsbAdmissionsDb.records + DncAdmissionsDb.records + DvtAdmissionsDb.records + SpdAdmissionsDb.records + CtuAdmissionsDb.records + VnuAdmissionsDb.records
 }
